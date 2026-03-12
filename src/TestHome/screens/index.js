@@ -4,7 +4,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 const HomeScreen = ({ navigation }) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Berhasil Login! Ini Halaman Home</Text>
+      <Text style={styles.text}>Berhasil Login</Text>
       <TouchableOpacity 
         style={styles.button} 
         onPress={() => navigation.replace('SignIn')}
