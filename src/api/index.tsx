@@ -9,7 +9,7 @@ import {
   formatArticleDetailResponse, 
   formatTextResponse,
   parseChatHistoryMessages 
-} from '../utils/responseFormatter';
+} from '../AiChat/utils/responseFormatter';
 
 // =================================== LOAD SESSION ===================================
 export const loadSession = async () => {
