@@ -9,7 +9,7 @@ import {
   formatArticleDetailResponse, 
   formatTextResponse,
   parseChatHistoryMessages 
-} from '../AiChat/utils/responseFormatter';
+} from '../utils/responseFormatter';
 
 // =================================== LOAD SESSION ===================================
 export const loadSession = async () => {
@@ -435,7 +435,6 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
     const response = await apiClient.post('/api/v1/tools/chat', payload);
 
     console.log('[generateMessage] ✅ MP-Backend connection successful');
-    console.log('[generateMessage] Raw Response:', JSON.stringify(response.data, null, 2));
 
     // Handle structured tool response for news articles
     if (response?.data?.tool_response?.results && Array.isArray(response.data.tool_response.results)) {

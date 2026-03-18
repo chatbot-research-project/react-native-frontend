@@ -8,19 +8,23 @@ import {
   Alert, 
   KeyboardAvoidingView, 
   Platform,
-  navigation,
 } from 'react-native';
 
+import { useNavigation } from '@react-navigation/native';
+
 const SignIn = () => {
+  const navigation = useNavigation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const TestEmail = '123';
   const TestPassword = '123';
 
+ 
+
   const handleLogin = () => {
-    if (email === TestEmail && TestPassword === TestPassword) {
-      navigation.replace('HomeScreen');
+    if (email === TestEmail && password === TestPassword) {
+      navigation.replace('ChatAI');
     } else {
       Alert.alert('Gagal', 'Email atau password salah');
     }

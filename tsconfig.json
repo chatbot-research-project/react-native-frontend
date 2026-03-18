@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["jest"]
   },
-  "include": ["**/*.ts", "**/*.tsx", "src/AiChat/screens/index.js"],
+  "include": ["**/*.ts", "**/*.tsx", "src/screens/index.jsx", "App.js", "src/screens/ChatScreen.js", "src/utils/citationFormatter.js", "src/utils/responseFormatter.js", "src/utils/citationParser.js", "src/api/index.js", "src/components/index.js", "src/components/TopBar/index.js", "src/components/PreviousHistory/index.js", "src/components/NewChatButton/index.js", "src/components/MessageList/index.js", "src/components/MessageInput/index.js", "src/components/ErrorScreen/index.js", "src/components/ConfirmDialog/index.js", "src/components/Citations/index.js", "src/components/WelcomeScreen/index.js"],
   "exclude": ["**/node_modules", "**/Pods"]
 }

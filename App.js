@@ -7,6 +7,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import SignIn from './src/SignIn/screens'; 
 // import ChatAI from './src/AiChat/screens';
 import HomeScreen from './src/TestHome/screens';
+import ChatAI from './src/screens/ChatScreen';
 
 const Stack = createStackNavigator();
 
@@ -16,6 +17,7 @@ function App() {
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="SignIn" component={SignIn} />
         <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="ChatAI" component={ChatAI} />
       </Stack.Navigator>
     </NavigationContainer>
   );
