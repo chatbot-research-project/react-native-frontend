@@ -5,20 +5,24 @@ import { Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import ConfirmDialog from '../ConfirmDialog';
 
-const TopBar = () => {
+const TopBar = ({ onBackPress }) => {
   const navigation = useNavigation();
   const [showExitDialog, setShowExitDialog] = useState(false);
 
-  const handleBackPress = () => {
-    setShowExitDialog(true);
+  const handleBackPress = React.useCallback(() => {
+    if (onBackPress) {
+      onBackPress();
+    } else {
+      setShowExitDialog(true);
+    }
     return true; // Prevent default back action
-  };
+  }, [onBackPress]);
 
   useFocusEffect(
     React.useCallback(() => {
       const subscription = BackHandler.addEventListener('hardwareBackPress', handleBackPress);
       return () => subscription.remove();
-    }, [])
+    }, [handleBackPress])
   );
 
   return (

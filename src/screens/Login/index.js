@@ -8,6 +8,7 @@ import {
   Alert, 
   KeyboardAvoidingView, 
   Platform,
+  BackHandler,
 } from 'react-native';
 
 import { TopBar } from '../../components';
@@ -34,7 +35,7 @@ const Login = () => {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       style={styles.container}
     >
-      <TopBar />
+      <TopBar onBackPress={() => BackHandler.exitApp()} />
       <View style={styles.inner}>
         <Text style={styles.title}>Selamat Datang</Text>
         

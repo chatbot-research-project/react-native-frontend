@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, BackHandler } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { getAuth, createUserWithEmailAndPassword } from '@react-native-firebase/auth';
 import { getDatabase, ref, set } from '@react-native-firebase/database';
@@ -31,7 +31,7 @@ const Register = () => {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
-      <TopBar />
+      <TopBar onBackPress={() => BackHandler.exitApp()} />
       <View style={styles.inner}>
         <Text style={styles.title}>Daftar Akun</Text>
         <TextInput
