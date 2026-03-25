@@ -17,7 +17,7 @@ const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
       <View style={styles.topSection}>
         <View style={styles.welcomeTextContainer}>
           <Text style={styles.welcomeTitle}>
-            Apa yang <Text style={styles.welcomeBlueText}>torang</Text> boleh{' '}
+            Apa ada yang <Text style={styles.welcomeBlueText}>bisa</Text> saya{' '}
             <Text style={styles.welcomeBlueText}>bantu</Text>?
           </Text>
         </View>
