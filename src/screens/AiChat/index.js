@@ -16,11 +16,10 @@ import ErrorScreen from '../../components/ErrorScreen';
 // import {useErrorNotification} from '../../context/ErrorNotificationContext';
 // import { AuthContext } from '../../context/AuthContext';
 import {useNavigation} from '@react-navigation/native';
-
-// Placeholder: replace with real auth once AuthContext is wired up
-const userId = null;
+import auth from '@react-native-firebase/auth';
 
 const ChatAI = () => {
+  const userId = auth().currentUser?.uid ?? null;
   const [prompt, setPrompt] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
