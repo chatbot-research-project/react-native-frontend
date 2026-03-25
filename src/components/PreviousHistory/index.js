@@ -1,71 +1,83 @@
-import React, {useState} from 'react';
-import {View, Text, TouchableOpacity, StyleSheet, Modal} from 'react-native';
-import {IcMessageSquarePlus} from "../../assets";
-import ConfirmDialog from '../ConfirmDialog';
+import React from 'react';
+import {View, Text, TouchableOpacity, StyleSheet, ActivityIndicator} from 'react-native';
 
-const NewChatButton = ({onNewChat, buttonStyle, textStyle, skipConfirmation = false}) => {
-  const [showConfirm, setShowConfirm] = useState(false);
-
-  const handlePress = () => {
-    if (skipConfirmation) {
-      onNewChat();
-    } else {
-      setShowConfirm(true);
-    }
-  };
-
-  const handleConfirm = () => {
-    setShowConfirm(false);
-    onNewChat();
-  };
+// Terima props: title (judul chat lama), onContinue (fungsi saat tombol ditekan), loading (status loading)
+const PreviousHistory = ({title, onContinue, loading, hide}) => {
+  if (hide) return null;
+  // Always render if loading, otherwise only if title exists
+  if (!loading && !title) return null;
 
   return (
-    <>
-      <TouchableOpacity 
-        style={[styles.newChatButton, buttonStyle]} 
-        onPress={handlePress}
-      >
-        <Text style={[styles.newChatText, textStyle]}>chat baru </Text>
-        <IcMessageSquarePlus style={styles.newChatIcon}/>
-      </TouchableOpacity>
-
-      <Modal
-        visible={showConfirm}
-        transparent={true}
-        animationType="none"
-        onRequestClose={() => setShowConfirm(false)}
-      >
-        <ConfirmDialog
-          variant="newChat"
-          title="Apakah anda ingin memulai percakapan baru?"
-          confirmText="Mulai Baru"
-          cancelText="Tetap Disini"
-          onConfirm={handleConfirm}
-          onCancel={() => setShowConfirm(false)}
-        />
-      </Modal>
-    </>
+    <View style={styles.historyContainer}>
+      <View style={styles.contentWrapper}>
+        <View style={styles.textColumn}>
+          <Text style={styles.historyLabel}>Riwayat Sebelumnya</Text>
+          <View style={styles.historyDivider} />
+          {/* Gunakan title dari props, batasi panjangnya agar rapi */}
+          <Text style={styles.historyText} numberOfLines={1}>
+            {loading ? <ActivityIndicator size="small" color="#FFF" /> : `"${title}"`}
+          </Text>
+        </View>
+        <TouchableOpacity
+          style={styles.lanjutkanButton}
+          onPress={onContinue}
+          disabled={loading || !title} // Disable if loading or no title
+        >
+          {loading ? (
+            <ActivityIndicator size="small" color="#FFF" />
+          ) : (
+            <Text style={styles.lanjutkanText}>lanjutkan</Text>
+          )}
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  newChatButton: {
+  historyContainer: {
+    marginBottom: 10,
+    marginHorizontal: 20, // Tambahkan margin kiri kanan biar tidak mepet
+    backgroundColor: '#767676',
+    borderRadius: 23,
+    paddingVertical: 7,
+    paddingRight: 5,
+    paddingLeft:10
+  },
+  contentWrapper: {
     flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#256196',
-    borderRadius: 18,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
+    alignItems: 'center', // Ubah ke center agar sejajar vertikal
+    gap: 10,
   },
-  newChatText: {
+  textColumn: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  historyLabel: {
     color: '#fff',
-    fontSize: 13,
-    fontWeight: '400',
-    textTransform: 'lowercase',
+    marginLeft: 10,
+    fontWeight: '200',
+    marginBottom: 2, // Dikurangi sedikit
+    fontSize: 12,
   },
-  newChatIcon: {
-    color: '#DFE8ED',
+  historyText: {
+    color: '#fff',
+    fontSize: 14,
+    marginLeft: 10,
+    fontWeight: 'bold', // Biar lebih jelas
+  },
+  lanjutkanButton: {
+    backgroundColor: '#9C9C9C',
+    borderRadius: 18,
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  lanjutkanText: {
+    color: '#FFF',
+    fontSize: 13,
   },
 });
 
-export default NewChatButton;
+export default PreviousHistory;
