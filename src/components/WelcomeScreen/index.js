@@ -1,6 +1,5 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import PreviousHistory from '../PreviousHistory'
 
 const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
   const prompts = [
@@ -34,11 +33,7 @@ const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
           </View>
         )}
       </View>
-
-      {/* Bagian Bawah: Riwayat */}
-      {/* PreviousHistory is now rendered in parent */}
     </View>
-    
   );
 };
 
