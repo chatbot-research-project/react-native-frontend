@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, Modal} from 'react-native';
-import {IcMessageSquarePlus} from "../../../../assets";
+import {IcMessageSquarePlus} from "../../assets";
 import ConfirmDialog from '../ConfirmDialog';
 
 const NewChatButton = ({onNewChat, buttonStyle, textStyle, skipConfirmation = false}) => {

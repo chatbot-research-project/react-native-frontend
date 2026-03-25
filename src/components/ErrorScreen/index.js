@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { IcFrownedGirl, IcTellGirl, IcPrayingGirl, IcCrownWhiteFill } from "../../../../assets";
+import { IcFrownedGirl, IcTellGirl, IcPrayingGirl, IcCrownWhiteFill } from "../../assets";
 import NewChatButton from '../NewChatButton';
 
 const ErrorScreen = ({ onRetry, onNewChat, errorType = 'noInternet', onSubscribe }) => {

@@ -10,7 +10,7 @@ import {
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import Citations from '../Citations';
 import NewChatButton from '../NewChatButton';
-import { formatTextWithCitations } from '../../../../utils/citationFormatter';
+import { formatTextWithCitations } from '../../utils/citationFormatter';
 
 const MessageList = ({
   messages = [], 

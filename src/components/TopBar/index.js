@@ -1,6 +1,6 @@
 import { Image, View, StyleSheet, Text, Dimensions, BackHandler } from 'react-native';
 import React, { useState, useEffect } from 'react';
-import { IcBack, theme } from '../../../../assets';
+import { IcBack, theme } from '../../assets';
 import { Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import ConfirmDialog from '../ConfirmDialog';
