@@ -1,6 +1,6 @@
 import { Image, View, StyleSheet, Text, Dimensions, BackHandler } from 'react-native';
 import React, { useState, useEffect } from 'react';
-import { IcBack, theme } from '../../assets';
+import { IcBack } from '../../assets';
 import { Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import ConfirmDialog from '../ConfirmDialog';
@@ -62,7 +62,7 @@ const TopBar = ({ onBackPress }) => {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: theme.colors.white,
+    backgroundColor: '#FFFFFF',
     paddingVertical: 14,
     elevation: 5,
     shadowColor: 'rgba(0,0,0,0.5)',
