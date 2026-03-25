@@ -23,7 +23,7 @@ const Login = () => {
   const handleLogin = async () => {
     try {
       await signInWithEmailAndPassword(getAuth(), email, password);
-      navigation.replace('ChatAI');
+      navigation.navigate('ChatAI');
     } catch (error) {
       Alert.alert('Login Error', error.message);
     }
