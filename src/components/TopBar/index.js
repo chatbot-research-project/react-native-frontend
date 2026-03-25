@@ -35,9 +35,6 @@ const TopBar = ({ onBackPress }) => {
             style={styles.backButton}>
             <IcBack />
           </Pressable>
-
-          <Text style={styles.title}>ChatMPT</Text>
-
           <View style={styles.topActionContainer} />
         </View>
       </View>
