@@ -4,10 +4,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 
-import SignIn from './src/SignIn/screens'; 
-// import ChatAI from './src/AiChat/screens';
-import HomeScreen from './src/TestHome/screens';
-import ChatAI from './src/screens/ChatScreen';
+import Login from './src/screens/Login';
+import Register from './src/screens/Register';
+import ChatAI from './src/screens/AiChat';
 
 const Stack = createStackNavigator();
 
@@ -15,8 +14,8 @@ function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="SignIn" component={SignIn} />
-        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="Login" component={Login} />
+        <Stack.Screen name="Register" component={Register} />
         <Stack.Screen name="ChatAI" component={ChatAI} />
       </Stack.Navigator>
     </NavigationContainer>
