@@ -30,7 +30,7 @@ const Register = () => {
   };
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
       <TopBar />
       <View style={styles.inner}>
         <Text style={styles.title}>Daftar Akun</Text>
