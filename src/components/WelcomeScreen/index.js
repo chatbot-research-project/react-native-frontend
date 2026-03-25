@@ -7,8 +7,8 @@ const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
     // Space at the end of each prompt to ensure the rightmost letter won't be clipped off as the result
     // of using the italic font style
     'Apa saja berita terbaru pada hari ini? ',
-    'Ada update terkini soal harga beras? ',
-    'Prakiraan cuaca hari ini di Sulawesi Utara. ',
+    'Ada update terkini soal presiden Prabowo? ',
+    'Bagaimana prakiraan cuaca pada hari ini? ',
   ];
 
   return (
