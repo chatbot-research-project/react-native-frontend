@@ -2,16 +2,26 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { getAuth, createUserWithEmailAndPassword } from '@react-native-firebase/auth';
+import { getDatabase, ref, set } from '@react-native-firebase/database';
 import { TopBar } from '../../components';
 
 const Register = () => {
   const navigation = useNavigation();
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleRegister = async () => {
     try {
-      await createUserWithEmailAndPassword(getAuth(), email, password);
+      const userCredential = await createUserWithEmailAndPassword(getAuth(), email, password);
+      const uid = userCredential.user.uid;
+
+      await set(ref(getDatabase(), `usersV2/${uid}`), {
+        uid,
+        name,
+        email,
+      });
+
       Alert.alert('Success', 'Account created! Please log in.');
       navigation.replace('Login');
     } catch (error) {
@@ -24,6 +34,14 @@ const Register = () => {
       <TopBar />
       <View style={styles.inner}>
         <Text style={styles.title}>Daftar Akun</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Nama"
+          value={name}
+          onChangeText={setName}
+          autoCapitalize="none"
+          placeholderTextColor={"#256196"}
+        />
         <TextInput
           style={styles.input}
           placeholder="Email"
