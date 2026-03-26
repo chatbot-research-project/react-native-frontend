@@ -5,11 +5,12 @@ import {
   StyleSheet, 
   ScrollView, 
   TouchableOpacity, 
-  SafeAreaView, 
   ActivityIndicator, 
   Image 
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { getArticleDetails } from '../../api';
+import { TopBar } from '../../components';
 
 // A simple utility to strip HTML tags if the content is returned as HTML text
 const stripHtml = (html) => html ? html.replace(/<[^>]+>/g, '') : '';
@@ -36,13 +37,7 @@ const Article = ({ route, navigation }) => {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        {/* Header */}
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <Text style={styles.backText}>← Back</Text>
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>Article Details</Text>
-        </View>
+        <TopBar onBackPress={() => navigation.goBack()} />
 
         {/* Content */}
         {loading ? (
@@ -95,30 +90,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 15,
-    paddingHorizontal: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-    elevation: 2,
-    backgroundColor: '#f9f9f9',
-  },
-  backButton: {
-    marginRight: 15,
-    padding: 5,
-  },
-  backText: {
-    fontSize: 16,
-    color: '#007AFF',
-    fontWeight: '500',
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
   },
   centerContainer: {
     flex: 1,
