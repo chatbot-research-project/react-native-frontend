@@ -204,3 +204,18 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
     }
   }
 };
+
+/**
+ * Fetch detailed article by ID from FastAPI Backend
+ * @param {number | string} articleId
+ * @returns {Promise<any>}
+ */
+export const getArticleDetails = async (articleId) => {
+  try {
+    const response = await apiClient.get(`/api/v1/news/articles/${articleId}`);
+    return response.data;
+  } catch (error) {
+    console.error('[getArticleDetails] Error fetching article details:', error);
+    return null;
+  }
+};
