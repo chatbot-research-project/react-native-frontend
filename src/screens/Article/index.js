@@ -11,9 +11,46 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getArticleDetails } from '../../api';
 import { TopBar } from '../../components';
+import { formatArticleDetail } from '../../utils/articleFormatter';
 
-// A simple utility to strip HTML tags if the content is returned as HTML text
-const stripHtml = (html) => html ? html.replace(/<[^>]+>/g, '') : '';
+// Helper to clean HTML and render basic markdown (like bolding and line breaks)
+const renderFormattedText = (htmlContent) => {
+  if (!htmlContent) return null;
+
+  // 1. Convert HTML line breaks/paragraphs to literal \n
+  let text = htmlContent.replace(/<br\s*[\/]?>/gi, '\n');
+  text = text.replace(/<\/p>/gi, '\n\n');
+  text = text.replace(/<p[^>]*>/gi, '');
+  
+  // 2. Remove any remaining HTML tags
+  text = text.replace(/<[^>]+>/g, '');
+  
+  // 3. Unescape common HTML entities
+  text = text.replace(/&nbsp;/g, ' ')
+             .replace(/&amp;/g, '&')
+             .replace(/&quot;/g, '"')
+             .replace(/&lt;/g, '<')
+             .replace(/&gt;/g, '>')
+             .replace(/&#39;/g, "'");
+
+  // 4. Trim leading/trailing spaces from each line, then clean up excessive newlines
+  text = text.split('\n').map(line => line.trim()).join('\n');
+  text = text.replace(/\n{3,}/g, '\n\n').trim();
+
+  // 5. Basic parser for markdown bold (**text**)
+  const parts = text.split(/(\*\*.*?\*\*)/g);
+
+  return parts.map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <Text key={index} style={{ fontWeight: 'bold' }}>
+          {part.slice(2, -2)}
+        </Text>
+      );
+    }
+    return <Text key={index}>{part}</Text>;
+  });
+};
 
 const Article = ({ route, navigation }) => {
   // Extract articleId from navigation route params
@@ -27,7 +64,8 @@ const Article = ({ route, navigation }) => {
     const fetchArticle = async () => {
       setLoading(true);
       const data = await getArticleDetails(articleId);
-      setArticle(data);
+      const formattedData = formatArticleDetail(data);
+      setArticle(formattedData);
       setLoading(false);
     };
 
@@ -66,7 +104,7 @@ const Article = ({ route, navigation }) => {
               </View>
 
               <Text style={styles.body}>
-                {stripHtml(article.content)}
+                {renderFormattedText(article.content)}
               </Text>
             </View>
           </ScrollView>
@@ -142,5 +180,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 26,
     color: '#333',
+    textAlign: 'left',
   },
 });
