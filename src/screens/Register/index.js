@@ -16,7 +16,7 @@ const Register = () => {
       const userCredential = await createUserWithEmailAndPassword(getAuth(), email, password);
       const uid = userCredential.user.uid;
 
-      await set(ref(getDatabase(), `usersV2/${uid}`), {
+      await set(ref(getDatabase(), `users/${uid}`), {
         uid,
         name,
         email,
