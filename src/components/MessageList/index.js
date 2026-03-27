@@ -107,7 +107,7 @@ const MessageList = ({
         {!isGenerating && messages.length > 0 && (
           <View style={styles.disclaimerContainer}>
             <Text style={styles.disclaimerText}>
-              ChatMPT adalah AI dan dapat membuat kesalahan. Harap verifikasi jawaban secara teliti.
+              AI dapat membuat kesalahan. Harap verifikasi jawaban secara teliti.
             </Text>
           </View>
         )}
