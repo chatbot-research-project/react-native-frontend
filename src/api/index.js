@@ -133,7 +133,9 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
 
     console.log('[generateMessage] Sending Payload to MP-Backend:', JSON.stringify(payload, null, 2));
 
-    const response = await apiClient.post('/api/v1/tools/chat', payload);
+    const response = await apiClient.post('/api/v1/graph/chat', payload);
+
+    console.log('[generateMessage] Response from MP-Backend:', JSON.stringify(response.data, null, 2));
 
     console.log('[generateMessage] ✅ MP-Backend connection successful');
 
