@@ -1,0 +1,83 @@
+{
+    "users": {
+    "uid": {
+  "email": "text",
+  "name": "text",
+  "uid": "text"
+        }
+    },
+    "chatHistory": {
+        "uid": {
+    "created_at": 1768396033094,
+    "messages": {
+        "messageId": {
+        "content": "Apa saja berita terbaru pada hari ini?",
+        "role": "user",
+        "timestamp": 1768396033876
+        },
+        "messageId": {
+        "citations": [
+            {
+            "id": 7069211,
+            "name": "Manado Post",
+            "published_date": "2026-01-14T19:04:15",
+            "title": "Usai Ibadah Natal Dan Tahun Baru, Pemkab Minahasa Utara Salurkan Bantuan Bagi Warga Terdampak Bencana",
+            "url": "https://manadopost.jawapos.com/minahasa-utara/287069211/usai-ibadah-natal-dan-tahun-baru-pemkab-minahasa-utara-salurkan-bantuan-bagi-warga-terdampak-bencana"
+            },
+            {
+            "id": 7069247,
+            "name": "Manado Post",
+            "published_date": "2026-01-14T19:11:33",
+            "title": "Menkeu Purbaya Yudhi Sadewa Optimis Rupiah akan Menguat",
+            "url": "https://manadopost.jawapos.com/ekbis/287069247/menkeu-purbaya-yudhi-sadewa-optimis-rupiah-akan-menguat"
+            },
+            {
+            "id": 7069202,
+            "name": "Manado Post",
+            "published_date": "2026-01-14T19:01:41",
+            "title": "Pemkab Minahasa Utara Rayakan Natal Dan Tahun Baru, Joune Ganda Paparkan Berbagai Berkat Pembangunan",
+            "url": "https://manadopost.jawapos.com/minahasa-utara/287069202/pemkab-minahasa-utara-rayakan-natal-dan-tahun-baru-joune-ganda-paparkan-berbagai-berkat-pembangunan"
+            },
+            {
+            "id": 7069292,
+            "name": "Manado Post",
+            "published_date": "2026-01-14T19:19:25",
+            "title": "Gugatan Dokumen Dahlan Iskan Dipertanyakan Hakim, Saksi Akui Saham DNP Lunas Dibeli Jawa Pos",
+            "url": "https://manadopost.jawapos.com/nasional/287069292/gugatan-dokumen-dahlan-iskan-dipertanyakan-hakim-saksi-akui-saham-dnp-lunas-dibeli-jawa-pos"
+            },
+            {
+            "id": 7069187,
+            "name": "Manado Post",
+            "published_date": "2026-01-14T19:02:16",
+            "title": "Kia Perkenalkan Wajah Baru Carens, Tegaskan Komitmen Jangka Panjang Kia Sales Indonesia.",
+            "url": "https://manadopost.jawapos.com/ekbis/287069187/kia-perkenalkan-wajah-baru-carens-tegaskan-komitmen-jangka-panjang-kia-sales-indonesia"
+            }
+        ],
+        "content": "Berita terbaru pada hari ini, 14 Januari 2026, adalah sebagai berikut:\n\n1. Gugatan Dokumen Dahlan Iskan Dipertanyakan Hakim, Saksi Akui Saham DNP Lunas Dibeli Jawa Pos - Fakta baru mengemuka dalam gugatan Dahlan Iskan terhadap PT Jawa Pos terkait permintaan dokumen risalah Rapat Umum Pemegang Saham (RUPS). [https://manadopost.jawapos.com/nasional/287069292/gugatan-dokumen-dahlan-iskan-dipertanyakan-hakim-saksi-akui-saham-dnp-lunas-dibeli-jawa-pos]\n\n2. Menkeu Purbaya Yudhi Sadewa Optimis Rupiah akan Menguat - Pemerintah optimistis nilai tukar rupiah akan kembali menguat dalam waktu dekat, didorong oleh prospek ekonomi nasional yang positif. [https://manadopost.jawapos.com/ekbis/287069247/menkeu-purbaya-yudhi-sadewa-optimis-rupiah-akan-menguat]\n\n3. Usai Ibadah Natal Dan Tahun Baru, Pemkab Minahasa Utara Salurkan Bantuan Bagi Warga Terdampak Bencana - Pemerintah Kabupaten Minahasa Utara menyalurkan bantuan kepada masyarakat terdampak bencana setelah pelaksanaan ibadah perayaan Natal dan Tahun Baru. [https://manadopost.jawapos.com/minahasa-utara/287069211/usai-ibadah-natal-dan-tahun-baru-pemkab-minahasa-utara-salurkan-bantuan-bagi-warga-terdampak-bencana]\n\n4. Kia Perkenalkan Wajah Baru Carens, Tegaskan Komitmen Jangka Panjang Kia Sales Indonesia - Kia Sales Indonesia secara resmi memperkenalkan wajah baru Carens, menandakan komitmen jangka panjang Kia di pasar Indonesia. [https://manadopost.jawapos.com/ekbis/287069187/kia-perkenalkan-wajah-baru-carens-tegaskan-komitmen-jangka-panjang-kia-sales-indonesia]\n\n5. Pemkab Minahasa Utara Rayakan Natal Dan Tahun Baru, Joune Ganda Paparkan Berbagai Berkat Pembangunan - Pemerintah Kabupaten Minahasa Utara menggelar ibadah perayaan Natal dan Tahun Baru, yang dihadiri oleh berbagai pihak untuk merayakan beberapa pencapaian pembangunan. [https://manadopost.jawapos.com/minahasa-utara/287069202/pemkab-minahasa-utara-rayakan-natal-dan-tahun-baru-joune-ganda-paparkan-berbagai-berkat-pembangunan]",
+        "role": "assistant",
+        "timestamp": 1768396037116
+        },
+        "messageId": {
+        "content": "mengapa menkeu optimis bahwa rupiah akan menguat?",
+        "role": "user",
+        "timestamp": 1768396060992
+        },
+        "-OiwbdesBwaAQaOuUw9f": {
+        "citations": [
+            {
+            "id": "number",
+            "name": "text",
+            "published_date": "datetime",
+            "title": "text",
+            "url": "text"
+            }
+        ],
+        "content": "text",
+        "timestamp": "time"
+        }
+    },
+    "title": "text"
+
+        }
+    }
+}

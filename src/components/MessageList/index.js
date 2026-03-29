@@ -10,7 +10,7 @@ import {
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import Citations from '../Citations';
 import NewChatButton from '../NewChatButton';
-import { formatTextWithCitations } from '../../../../utils/citationFormatter';
+import { formatTextWithCitations } from '../../utils/citationFormatter';
 
 const MessageList = ({
   messages = [], 
@@ -107,7 +107,7 @@ const MessageList = ({
         {!isGenerating && messages.length > 0 && (
           <View style={styles.disclaimerContainer}>
             <Text style={styles.disclaimerText}>
-              ChatMPT adalah AI dan dapat membuat kesalahan. Harap verifikasi jawaban secara teliti.
+              AI dapat membuat kesalahan. Harap verifikasi jawaban secara teliti.
             </Text>
           </View>
         )}

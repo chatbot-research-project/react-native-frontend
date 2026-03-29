@@ -1,24 +1,28 @@
 import { Image, View, StyleSheet, Text, Dimensions, BackHandler } from 'react-native';
 import React, { useState, useEffect } from 'react';
-import { IcBack, theme } from '../../../../assets';
+import { IcBack } from '../../assets';
 import { Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import ConfirmDialog from '../ConfirmDialog';
 
-const TopBar = () => {
+const TopBar = ({ onBackPress }) => {
   const navigation = useNavigation();
   const [showExitDialog, setShowExitDialog] = useState(false);
 
-  const handleBackPress = () => {
-    setShowExitDialog(true);
+  const handleBackPress = React.useCallback(() => {
+    if (onBackPress) {
+      onBackPress();
+    } else {
+      setShowExitDialog(true);
+    }
     return true; // Prevent default back action
-  };
+  }, [onBackPress]);
 
   useFocusEffect(
     React.useCallback(() => {
       const subscription = BackHandler.addEventListener('hardwareBackPress', handleBackPress);
       return () => subscription.remove();
-    }, [])
+    }, [handleBackPress])
   );
 
   return (
@@ -31,9 +35,6 @@ const TopBar = () => {
             style={styles.backButton}>
             <IcBack />
           </Pressable>
-
-          <Text style={styles.title}>ChatMPT</Text>
-
           <View style={styles.topActionContainer} />
         </View>
       </View>
@@ -58,7 +59,7 @@ const TopBar = () => {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: theme.colors.white,
+    backgroundColor: '#FFFFFF',
     paddingVertical: 14,
     elevation: 5,
     shadowColor: 'rgba(0,0,0,0.5)',

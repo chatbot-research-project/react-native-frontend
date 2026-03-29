@@ -1,0 +1,21 @@
+PROGRAM CronJob
+
+START
+
+    FASTAPI mengirimkan request untuk mengambil data artikel berita
+    
+    PROMEDIA_API menerima request tersebut
+    PROMEDIA_API mencari data artikel yang diminta
+    PROMEDIA_API mengembalikan data artikel berita sebagai respon (JSON/Daftar)
+
+    FASTAPI menerima data artikel berita dari Promedia
+    
+    FASTAPI memformat data sebelum disimpan dalam graph database 
+    (Contoh: Mapping entitas, pembersihan teks, penentuan relasi)
+
+    FASTAPI memasukkan data ke dalam graph database dalam bentuk EPISODIC
+    
+    NEO4J mengelola data menggunakan struktur KNOWLEDGE GRAPH
+    (Contoh: Membuat Node untuk Artikel, Tag, dan Kategori serta menghubungkannya)
+
+END

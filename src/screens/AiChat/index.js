@@ -1,47 +1,49 @@
-import React, {useState, useRef, useEffect, useContext} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import {
   View,
   SafeAreaView,
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
-  Keyboard
+  Alert,
+  Keyboard,
 } from 'react-native';
-import {generateMessage, getChatHistory} from '../api'; 
+import {generateMessage, getChatHistory} from '../../api';
 import NetInfo from '@react-native-community/netinfo';
-import {TopBar, WelcomeScreen, MessageList, MessageInput} from '../components';
-import PreviousHistory from '../components/PreviousHistory';
-import ErrorScreen from '../components/ErrorScreen';
+import {TopBar, WelcomeScreen, MessageList, MessageInput} from '../../components';
+import PreviousHistory from '../../components/PreviousHistory';
+import ErrorScreen from '../../components/ErrorScreen';
 // import {useErrorNotification} from '../../context/ErrorNotificationContext';
 // import { AuthContext } from '../../context/AuthContext';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
+import auth from '@react-native-firebase/auth';
 
 const ChatAI = () => {
+  const userId = auth().currentUser?.uid ?? null;
   const [prompt, setPrompt] = useState('');
-  type Message = { role: string; content: any; citations?: string[] };
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [streamingText, setStreamingText] = useState(''); // NEW: for typewriter effect
-  const [status, setStatus] = useState("normal");
+  const [streamingText, setStreamingText] = useState('');
+  const [status, setStatus] = useState('normal');
   const [lastHistoryTitle, setLastHistoryTitle] = useState(null);
   const [isHistoryActive, setIsHistoryActive] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
   const [errorType, setErrorType] = useState(null);
-  const [historyLoading, setHistoryLoading] = useState(true); // NEW
+  const [historyLoading, setHistoryLoading] = useState(true);
   const [isInputFocused, setIsInputFocused] = useState(false);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const scrollViewRef = useRef();
-  const {showError} = useErrorNotification();
+  // const {showError} = useErrorNotification();
   const navigation = useNavigation();
-//   const { mpUser } = useContext(AuthContext);
-  const userId = mpUser?.uid;
+  // const { mpUser } = useContext(AuthContext);
+  // const userId = mpUser?.uid;
   const showWelcome = messages.length === 0;
-  
+
   // Mengambil judul ditampilkan di tombol "Lanjutkan"
   useEffect(() => {
     setHistoryLoading(true); // Start loading when screen mounts or userId changes
     refreshHistory();
-  }, [userId]);
+  }, []);
 
   const handleContinueHistory = async () => {
     setLoading(true);
@@ -52,10 +54,10 @@ const ChatAI = () => {
         setIsHistoryActive(true);
         setStatus('normal');
       } else {
-        showError("History tidak ditemukan.");
+        Alert.alert('Error', 'History tidak ditemukan.');
       }
     } catch (error) {
-      showError("Gagal memuat history.");
+      Alert.alert('Error', 'Gagal memuat history.');
     } finally {
       setLoading(false);
     }
@@ -70,128 +72,103 @@ const ChatAI = () => {
       // Ambil data terbaru dari server
       const history = await getChatHistory(userId);
       
-      // Cek apakah ada data title
-      if (history && history.title) {
-        setLastHistoryTitle(history.title);
+      // Cek apakah ada data pesan terakhir (lastMessage)
+      if (history && history.lastMessage) {
+        setLastHistoryTitle(history.lastMessage);
       } else {
         setLastHistoryTitle(null);
       }
     } catch (e) {
       setLastHistoryTitle(null);
-      console.log("Gagal refresh history:", e);
+      console.log('Gagal refresh history:', e);
     } finally {
       setHistoryLoading(false);
     }
   };
 
-interface BotMessage {
-    role: 'assistant';
-    content: string;
-    citations: string[];
-}
+  const typewriterEffect = (text, citations) => {
+    // Split by spaces but keep them, filter out empty strings
+    const parts = text.split(/(\s+)/).filter(part => part.length > 0);
+    let currentIndex = 0;
+    let accumulatedText = '';
+    setStreamingText('');
 
-const typewriterEffect = (text: string, citations: string[]): void => {
-  const parts: string[] = text.split(/(\s+)/).filter(part => part.length > 0);
-  let currentIndex: number = 0;
-  let accumulatedText: string = '';
-  setStreamingText('');
+    const interval = setInterval(() => {
+      if (currentIndex < parts.length) {
+        accumulatedText += parts[currentIndex];
+        setStreamingText(accumulatedText);
+        currentIndex++;
+      } else {
+        clearInterval(interval);
+        const botMessage = {
+          role: 'assistant',
+          content: text,
+          citations: citations,
+        };
+        setMessages(prevMessages => [...prevMessages, botMessage]);
+        setStreamingText('');
+        setLoading(false);
+      }
+    }, 20); // 20ms per word chunk
+  };
 
-  const interval: ReturnType<typeof setInterval> = setInterval(() => {
-    if (currentIndex < parts.length) {
-      accumulatedText += parts[currentIndex];
-      setStreamingText(accumulatedText);
-      currentIndex++;
-    } else {
-      clearInterval(interval);
-      const botMessage: BotMessage = {
-        role: 'assistant',
-        content: text,
-        citations: citations,
-      };
-      setMessages(prevMessages => [...prevMessages, botMessage]);
-      setStreamingText('');
-      setLoading(false);
-    }
-  }, 20); // 20ms per word chunk
-};
-
-interface UserMessage {
-    role: 'user';
-    content: string;
-}
-
-interface GenerateMessageResponse {
-    content: string;
-    citations: string[];
-}
-
-const handleGenerateText = async (currentPrompt: string): Promise<void> => {
+  const handleGenerateText = async currentPrompt => {
     if (!currentPrompt.trim()) return;
-
-    // // Check subscription status before proceeding
-    // if (mpUser?.subscription?.isExpired) {
-    //   setErrorType('subscriptionExpired');
-    //   return;
-    // }
 
     const netInfo = await NetInfo.fetch();
     if (!netInfo.isConnected) {
-        setIsOffline(true);
-        return;
+      setIsOffline(true);
+      return;
     }
 
-    const userMessage: UserMessage = {role: 'user', content: currentPrompt};
-    setMessages((prevMessages: Message[]) => [...prevMessages, userMessage]);
+    const userMessage = {role: 'user', content: currentPrompt};
+    setMessages(prevMessages => [...prevMessages, userMessage]);
     setPrompt('');
-    
+
     // Scroll to show user's message after it's added
     setTimeout(() => {
-        (scrollViewRef.current as any)?.scrollToEnd({animated: true});
+      scrollViewRef.current?.scrollToEnd({animated: true});
     }, 100);
-    
+
     setLoading(true);
     setErrorType(null); // Clear any previous errors
 
-    const isNewSession: boolean = !isHistoryActive && messages.length === 0;
+    const isNewSession = !isHistoryActive && messages.length === 0;
 
     try {
-        const botMessage: GenerateMessageResponse = await generateMessage(currentPrompt, userId, isNewSession);
-        // Start typewriter effect instead of immediately adding message
-        typewriterEffect(botMessage.content, botMessage.citations);
-        setIsHistoryActive(true);
-    } catch (error: any) {
-        console.error('Error:', error);
-        
-        // Check if it's an Axios error with response
-        if (error.response) {
-            // Server responded with error status
-            if (error.response.status === 429) {
-                setErrorType('rateLimit');
-            } else {
-                setErrorType('networkError');
-            }
-        } else if (error.request) {
-            // Request was made but no response received (network error)
-            setErrorType('networkError');
+      const botMessage = await generateMessage(currentPrompt, userId, isNewSession);
+      // Start typewriter effect instead of immediately adding message
+      typewriterEffect(botMessage.content, botMessage.citations);
+      setIsHistoryActive(true);
+    } catch (error) {
+      console.error('Error:', error);
+      
+      // Check if it's an Axios error with response
+      if (error.response) {
+        // Server responded with error status
+        if (error.response.status === 429) {
+          setErrorType('rateLimit');
         } else {
-            // Something else happened
-            setErrorType('networkError');
+          setErrorType('networkError');
         }
-        setLoading(false);
+      } else if (error.request) {
+        // Request was made but no response received (network error)
+        setErrorType('networkError');
+      } else {
+        // Something else happened
+        setErrorType('networkError');
+      }
+      setLoading(false);
     }
-};
+  };
 
-interface PromptSelectionHandler {
-    (selectedPrompt: string): void;
-}
-
-const handlePromptSelection: PromptSelectionHandler = (selectedPrompt) => {
+  const handlePromptSelection = selectedPrompt => {
     handleGenerateText(selectedPrompt);
-};
+  };
 
   const handleNewChat = () => {
-    setMessages([]); 
-    setPrompt(''); 
+    setMessages([]);
+    setPrompt('');
     setStreamingText(''); // NEW: Clear streaming text
     setStatus('normal');
     setIsHistoryActive(false);
@@ -215,8 +192,12 @@ const handlePromptSelection: PromptSelectionHandler = (selectedPrompt) => {
   };
 
   useEffect(() => {
-    const showSub = Keyboard.addListener('keyboardDidShow', () => setIsKeyboardVisible(true));
-    const hideSub = Keyboard.addListener('keyboardDidHide', () => setIsKeyboardVisible(false));
+    const showSub = Keyboard.addListener('keyboardDidShow', () =>
+      setIsKeyboardVisible(true),
+    );
+    const hideSub = Keyboard.addListener('keyboardDidHide', () =>
+      setIsKeyboardVisible(false),
+    );
     return () => {
       showSub.remove();
       hideSub.remove();
@@ -241,17 +222,17 @@ const handlePromptSelection: PromptSelectionHandler = (selectedPrompt) => {
     <SafeAreaView style={styles.safeArea}>
       <KeyboardAvoidingView
         style={styles.container}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}>
         <TopBar />
-        
+
         <View style={styles.contentContainer}>
           {isOffline ? (
             <ErrorScreen onRetry={handleRetryConnection} />
           ) : showWelcome ? (
             <>
-              <WelcomeScreen 
-                onPromptSelected={handlePromptSelection} 
+              <WelcomeScreen
+                onPromptSelected={handlePromptSelection}
                 hidePrompts={isKeyboardVisible}
               />
               <PreviousHistory
@@ -262,7 +243,7 @@ const handlePromptSelection: PromptSelectionHandler = (selectedPrompt) => {
               />
             </>
           ) : (
-            <MessageList 
+            <MessageList
               messages={messages}
               loading={loading}
               streamingText={streamingText} // NEW: Pass streaming text

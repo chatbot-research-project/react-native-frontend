@@ -7,7 +7,7 @@ import {
   Platform,
   Text
 } from 'react-native';
-import {IcAiChatSend} from '../../../../assets';
+import {IcAiChatSend} from '../../assets';
 
 const MessageInput = ({prompt, setPrompt, handleGenerateText, onFocus, onBlur}) => {
   const [inputHeight, setInputHeight] = useState(0);

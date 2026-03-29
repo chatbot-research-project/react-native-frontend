@@ -1,14 +1,13 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import PreviousHistory from '../PreviousHistory'
 
 const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
   const prompts = [
     // Space at the end of each prompt to ensure the rightmost letter won't be clipped off as the result
     // of using the italic font style
     'Apa saja berita terbaru pada hari ini? ',
-    'Ada update terkini soal harga beras? ',
-    'Prakiraan cuaca hari ini di Sulawesi Utara. ',
+    'Ada update terkini soal presiden Prabowo? ',
+    'Bagaimana prakiraan cuaca pada hari ini? ',
   ];
 
   return (
@@ -17,7 +16,7 @@ const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
       <View style={styles.topSection}>
         <View style={styles.welcomeTextContainer}>
           <Text style={styles.welcomeTitle}>
-            Apa yang <Text style={styles.welcomeBlueText}>torang</Text> boleh{' '}
+            Apa ada yang <Text style={styles.welcomeBlueText}>bisa</Text> saya{' '}
             <Text style={styles.welcomeBlueText}>bantu</Text>?
           </Text>
         </View>
@@ -34,11 +33,7 @@ const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
           </View>
         )}
       </View>
-
-      {/* Bagian Bawah: Riwayat */}
-      {/* PreviousHistory is now rendered in parent */}
     </View>
-    
   );
 };
 

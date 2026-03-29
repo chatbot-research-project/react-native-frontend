@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "673340907737",
+    "firebase_url": "https://chatbot-f30eb-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "chatbot-f30eb",
+    "storage_bucket": "chatbot-f30eb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:673340907737:android:dd30209694ca0fc3ee9ec8",
+        "android_client_info": {
+          "package_name": "com.newschatbotfrontend"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzisBfqKU_1FiWA3P-_r7VqU44myqHkYM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
