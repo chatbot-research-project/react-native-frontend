@@ -72,9 +72,9 @@ const ChatAI = () => {
       // Ambil data terbaru dari server
       const history = await getChatHistory(userId);
       
-      // Cek apakah ada data title
-      if (history && history.title) {
-        setLastHistoryTitle(history.title);
+      // Cek apakah ada data pesan terakhir (lastMessage)
+      if (history && history.lastMessage) {
+        setLastHistoryTitle(history.lastMessage);
       } else {
         setLastHistoryTitle(null);
       }

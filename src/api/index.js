@@ -89,9 +89,9 @@ export const getChatHistory = async (userId) => {
         const parsedHistory = parseChatHistoryMessages(messagesArray);
         
         
-        // Return just the title for welcome screen, but keep full data for chat continuation
+        // Return just the last message for welcome screen, but keep full data for chat continuation
         return {
-          title: historyData.title || 'Chat Sebelumnya',
+          lastMessage: historyData.lastMessage || 'Chat Sebelumnya',
           messages: parsedHistory,
           created_at: historyData.created_at
         };
