@@ -115,3 +115,27 @@ export const stripCitationBrackets = (text) => {
   if (!text) return text;
   return text.replace(/\[(\d+)\]/g, '$1');
 };
+
+/**
+ * Formats citations in text with superscript characters, returning a string for Markdown.
+ * @param {string} text 
+ * @returns {string}
+ */
+export const formatMarkdownWithCitations = (text) => {
+  if (!text) return text;
+
+  // 1. Ensure citations always come before the period (e.g. "text.[1]" => "text[1].")
+  let normalizedText = text.replace(/(\.|\?|!|,)\s*(\[\d+\])/g, '$2$1');
+
+  // 2. Format citations
+  normalizedText = normalizedText.replace(/]\s*[,;:\/\\]?\s*\[/g, '] [');
+  normalizedText = normalizedText.replace(/]\s*\[/g, '] [');
+  normalizedText = normalizedText.replace(/]\s{2,}\[/g, '] [');
+  normalizedText = normalizedText.replace(/([^\[])\s+(\[\d+\])/g, '$1$2');
+  normalizedText = normalizedText.replace(/(\[\d+\])\s+([^\[\]\s])/g, '$1$2');
+
+  const citationRegex = /\[(\d+)\]/g;
+  return normalizedText.replace(citationRegex, (match, p1) => {
+    return toSuperscript(p1);
+  });
+};
