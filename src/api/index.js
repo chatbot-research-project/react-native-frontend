@@ -69,7 +69,7 @@ apiClient.interceptors.response.use(
  */
 export const getChatHistory = async (userId) => {
   try {
-    const response = await apiClient.get(`/api/v1/tools/history/${userId}`);
+    const response = await apiClient.get(`/api/v1/chat/history/${userId}`);
     console.log(`[getChatHistory] Successfully fetched history for user ${userId}`);
     
     // Check if response has the expected structure
@@ -133,7 +133,7 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
 
     console.log('[generateMessage] Sending Payload to MP-Backend:', JSON.stringify(payload, null, 2));
 
-    const response = await apiClient.post('/api/v1/graph/chat', payload);
+    const response = await apiClient.post('/api/v1/chat', payload);
 
     console.log('[generateMessage] Response from MP-Backend:', JSON.stringify(response.data, null, 2));
 
