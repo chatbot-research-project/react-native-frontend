@@ -86,7 +86,7 @@ export const getChatHistory = async (userId) => {
           id: key
         })).sort((a, b) => a.timestamp - b.timestamp);
         
-        const parsedHistory = parseChatHistoryMessages(messagesArray);
+        const parsedHistory = await parseChatHistoryMessages(messagesArray);
         
         
         // Return just the last message for welcome screen, but keep full data for chat continuation
@@ -141,7 +141,7 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
 
     // Handle structured tool response for news articles
     if (response?.data?.tool_response?.results && Array.isArray(response.data.tool_response.results)) {
-      return formatArticleListResponse(
+      return await formatArticleListResponse(
         response.data.tool_response.results,
         response.data.citations || [],
         response.data.response || response.data.content || null
@@ -150,7 +150,7 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
 
     // Handle 'articles' type response
     if (response?.data?.type === 'articles' && response?.data?.content?.results && Array.isArray(response.data.content.results)) {
-      return formatArticleListResponse(
+      return await formatArticleListResponse(
         response.data.content.results,
         response.data.citations || [],
         response.data.response || response.data.content?.text || null
@@ -159,7 +159,7 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
 
     // Handle single detailed article response
     if (response?.data?.type === 'article_detail' && response?.data?.content) {
-      return formatArticleDetailResponse(
+      return await formatArticleDetailResponse(
         response.data.content,
         response.data.citations || [],
         response.data.response || null
@@ -168,7 +168,7 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
 
     // Handle text responses
     if (response?.data?.type === 'text') {
-      return formatTextResponse(
+      return await formatTextResponse(
         response.data.content || 'No content provided',
         response.data.citations || []
       );
@@ -176,7 +176,7 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
 
     // Handle plain response field
     if (response?.data?.response) {
-      return formatTextResponse(
+      return await formatTextResponse(
         response.data.response,
         response.data.citations || []
       );
@@ -184,7 +184,7 @@ export const generateMessage = async (prompt, userId, isNewSession = false) => {
 
     // Handle raw string response
     if (typeof response.data === 'string') {
-      return formatTextResponse(response.data, []);
+      return await formatTextResponse(response.data, []);
     }
 
     console.error('Unknown response format:', response.data);
