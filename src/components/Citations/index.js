@@ -103,7 +103,7 @@ const Citations = ({ citations }) => {
               {citation.title}
             </Text>
             <Text style={styles.citationMeta}>
-              {citation.name} : {formatDate(citation.published_date)}
+              {formatDate(citation.published_date)}
             </Text>
           </View>
         </TouchableOpacity>
@@ -115,9 +115,8 @@ const Citations = ({ citations }) => {
 Citations.propTypes = {
   citations: PropTypes.arrayOf(
     PropTypes.shape({
-      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]), // <-- Add id prop type
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
       title: PropTypes.string.isRequired,
-      name: PropTypes.string.isRequired,
       published_date: PropTypes.string.isRequired,
       url: PropTypes.string,
     })
