@@ -2,7 +2,7 @@
  * Utility to format/clean article details for the Article Screen.
  */
 
-const AUTHOR_PLACEHOLDER = "Virtual Editor";
+const AUTHOR_PLACEHOLDER = "Jurnalis Terpercaya";
 
 /**
  * Returns a cleaned HTML/text string without the "MANADOPOST.ID--" branding prefix.
