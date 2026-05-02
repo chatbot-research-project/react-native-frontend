@@ -80,8 +80,8 @@ const Article = ({ route, navigation }) => {
         {/* Content */}
         {loading ? (
           <View style={styles.centerContainer}>
-            <ActivityIndicator size="large" color="#007AFF" />
-            <Text style={styles.loadingText}>Loading article...</Text>
+            <ActivityIndicator size="large" color="#256196" />
+            <Text style={styles.loadingText}>Memuat artikel...</Text>
           </View>
         ) : article ? (
           <ScrollView contentContainerStyle={styles.content}>
@@ -95,7 +95,7 @@ const Article = ({ route, navigation }) => {
               <View style={styles.metaRow}>
                 {article.author && article.author.length > 0 && (
                   <Text style={styles.author}>
-                    By {article.author.map((a) => a.name || a).join(', ')}
+                    {article.author.map((a) => a.name || a).join(', ')}
                   </Text>
                 )}
                 {article.published_date && (
@@ -110,7 +110,7 @@ const Article = ({ route, navigation }) => {
           </ScrollView>
         ) : (
           <View style={styles.centerContainer}>
-            <Text style={styles.errorText}>Could not load the article.</Text>
+            <Text style={styles.errorText}>Tidak dapat memuat artikel.</Text>
           </View>
         )}
       </View>
@@ -123,11 +123,11 @@ export default Article;
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#DFE8ED',
   },
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#DFE8ED',
   },
   centerContainer: {
     flex: 1,
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 10,
     fontSize: 16,
-    color: '#666',
+    color: '#706D6D',
   },
   errorText: {
     fontSize: 16,
@@ -151,35 +151,38 @@ const styles = StyleSheet.create({
     height: 250,
   },
   textContainer: {
-    padding: 24,
+    padding: 30,
+    backgroundColor: '#DFE8ED',
   },
   title: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: '#365774',
     marginBottom: 12,
+    lineHeight: 30,
   },
   metaRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: 'rgba(54, 87, 116, 0.15)',
     paddingBottom: 10,
   },
   author: {
-    fontSize: 14,
-    color: '#666',
-    fontWeight: '500',
+    fontSize: 13,
+    color: '#256196',
+    fontWeight: '600',
   },
   date: {
-    fontSize: 14,
-    color: '#999',
+    fontSize: 13,
+    color: '#9CA3AF',
   },
   body: {
-    fontSize: 16,
+    fontSize: 15,
     lineHeight: 26,
-    color: '#333',
+    color: '#706D6D',
+    fontWeight: '500',
     textAlign: 'left',
   },
 });
