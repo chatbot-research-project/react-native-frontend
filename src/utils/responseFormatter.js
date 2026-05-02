@@ -18,9 +18,10 @@ import { parseUrlsAndCreateCitations } from './citationParser';
 
 /**
  * @typedef {{
- * url: string,
+ * id?: number,
+ * url?: string,
  * title: string,
- * name: string,
+ * name?: string,
  * published_date: string
  * }} Citation
  */
