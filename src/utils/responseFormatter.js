@@ -1,6 +1,7 @@
 // @ts-check
 
 import { parseUrlsAndCreateCitations } from './citationParser';
+import { getArticleDetails } from '../api';
 
 /**
  * @typedef {{
@@ -92,9 +93,9 @@ const transformArticleToUI = (article) => ({
  * @param {BackendArticle[]} articles
  * @param {Citation[]} citations
  * @param {string} [responseText] - Optional response text from backend
- * @returns {BotMessage}
+ * @returns {Promise<BotMessage>}
  */
-export const formatArticleListResponse = (articles, citations = [], responseText = undefined) => {
+export const formatArticleListResponse = async (articles, citations = [], responseText = undefined) => {
   if (articles.length === 0) {
     return {
       role: 'bot',
@@ -106,9 +107,10 @@ export const formatArticleListResponse = (articles, citations = [], responseText
 
   // Use backend response text if provided, otherwise generate from articles
   const textToProcess = responseText || articles.map(a => `${a.title} [${a.url}]`).join('\n');
-  const { parsedText, orderedCitations } = parseUrlsAndCreateCitations(
+  const { parsedText, orderedCitations } = await parseUrlsAndCreateCitations(
     textToProcess,
-    citations
+    citations,
+    getArticleDetails
   );
 
   return {
@@ -124,13 +126,14 @@ export const formatArticleListResponse = (articles, citations = [], responseText
  * @param {BackendArticle} article
  * @param {Citation[]} citations
  * @param {string} [responseText] - Optional response text from backend
- * @returns {BotMessage}
+ * @returns {Promise<BotMessage>}
  */
-export const formatArticleDetailResponse = (article, citations = [], responseText = undefined) => {
+export const formatArticleDetailResponse = async (article, citations = [], responseText = undefined) => {
   const textToProcess = responseText || `Berikut detail artikel yang Anda minta:\n\n**${article.title}**\n\n${article.content?.substring(0, 200)}...`;
-  const { parsedText, orderedCitations } = parseUrlsAndCreateCitations(
+  const { parsedText, orderedCitations } = await parseUrlsAndCreateCitations(
     textToProcess,
-    citations
+    citations,
+    getArticleDetails
   );
 
   return {
@@ -145,12 +148,13 @@ export const formatArticleDetailResponse = (article, citations = [], responseTex
  * Format text-only response
  * @param {string} text
  * @param {Citation[]} citations
- * @returns {BotMessage}
+ * @returns {Promise<BotMessage>}
  */
-export const formatTextResponse = (text, citations = []) => {
-  const { parsedText, orderedCitations } = parseUrlsAndCreateCitations(
+export const formatTextResponse = async (text, citations = []) => {
+  const { parsedText, orderedCitations } = await parseUrlsAndCreateCitations(
     text,
-    citations
+    citations,
+    getArticleDetails
   );
 
   return {
@@ -164,25 +168,26 @@ export const formatTextResponse = (text, citations = []) => {
 /**
  * Parse chat history messages
  * @param {any[]} messages
- * @returns {any[]}
+ * @returns {Promise<any[]>}
  */
-export const parseChatHistoryMessages = (messages) => {
-  return messages.map((message, index) => {
-    
-    if (message.role === 'assistant' && message.content) {
-      
-      const { parsedText, orderedCitations } = parseUrlsAndCreateCitations(
-        message.content,
-        message.citations || []
-      );
-      
-      return {
-        ...message,
-        role: 'bot',
-        content: parsedText,
-        citations: orderedCitations
-      };
-    }
-    return message;
-  });
+export const parseChatHistoryMessages = async (messages) => {
+  return Promise.all(
+    messages.map(async (message) => {
+      if (message.role === 'assistant' && message.content) {
+        const { parsedText, orderedCitations } = await parseUrlsAndCreateCitations(
+          message.content,
+          message.citations || [],
+          getArticleDetails
+        );
+
+        return {
+          ...message,
+          role: 'bot',
+          content: parsedText,
+          citations: orderedCitations
+        };
+      }
+      return message;
+    })
+  );
 };
