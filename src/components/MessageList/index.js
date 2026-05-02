@@ -195,7 +195,18 @@ const markdownStyles = StyleSheet.create({
     fontStyle: 'italic',
   },
   list_item: {
-    marginVertical: 2,
+    marginVertical: 4,
+  },
+  bullet_list: {
+    marginBottom: 6,
+  },
+  ordered_list: {
+    marginBottom: 6,
+  },
+  link: {
+    color: '#256196',
+    textDecorationLine: 'underline',
+    fontWeight: '500',
   },
 });
 
