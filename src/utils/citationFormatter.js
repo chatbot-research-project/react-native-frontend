@@ -161,9 +161,10 @@ export const formatMarkdownWithCitations = (text) => {
   normalizedText = normalizedText.replace(/([^\[])\s+(\[\d+\])/g, '$1$2');
   normalizedText = normalizedText.replace(/(\[\d+\])\s+([^\[\]\s])/g, '$1$2');
 
-  // 3. Convert [N] to superscript unicode characters
+  // 3. Convert [N] to inline code spans so react-native-markdown-display
+  //    renders them with the code_inline style (styled blue below).
   const citationRegex = /\[(\d+)\]/g;
   return normalizedText.replace(citationRegex, (match, p1) => {
-    return toSuperscript(p1);
+    return `\`${toSuperscript(p1)}\``;
   });
 };
