@@ -7,7 +7,6 @@ import { TopBar } from '../../components';
 
 const Register = () => {
   const navigation = useNavigation();
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -17,8 +16,6 @@ const Register = () => {
       const uid = userCredential.user.uid;
 
       await set(ref(getDatabase(), `users/${uid}`), {
-        uid,
-        name,
         email,
       });
 
@@ -34,14 +31,6 @@ const Register = () => {
       <TopBar onBackPress={() => BackHandler.exitApp()} />
       <View style={styles.inner}>
         <Text style={styles.title}>Daftar Akun</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Nama"
-          value={name}
-          onChangeText={setName}
-          autoCapitalize="none"
-          placeholderTextColor={"#256196"}
-        />
         <TextInput
           style={styles.input}
           placeholder="Email"
