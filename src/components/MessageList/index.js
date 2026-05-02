@@ -208,6 +208,12 @@ const markdownStyles = StyleSheet.create({
     textDecorationLine: 'underline',
     fontWeight: '500',
   },
+  code_inline: {
+    color: '#256196',
+    fontWeight: '700',
+    backgroundColor: 'transparent',
+    fontSize: 14,
+  },
 });
 
 export default MessageList;
