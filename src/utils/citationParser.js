@@ -1,63 +1,56 @@
 // @ts-check
 
 /**
- * Helper function to parse URLs in text and replace with citation numbers
- * @param {string} text - The text containing URLs
- * @param {Array<any>} citations - Array of citation objects
+ * Parses article IDs in text (e.g. [7338053]) and maps them to ordered citation objects.
+ * The backend now embeds article IDs directly in the text instead of URLs.
+ *
+ * @param {string} text - The text containing article ID citations like [7338053]
+ * @param {Array<any>} citations - Array of citation objects from the backend (each has an `id` field)
  * @returns {{parsedText: string, orderedCitations: Array<any>}}
  */
 export const parseUrlsAndCreateCitations = (text, citations = []) => {
-  
-  // Regular expression to match URLs within square brackets
-  const urlRegex = /\[(https?:\/\/[^\]]+)\]/g;
-  const foundUrls = [];
-  let parsedText = text;
-  
-  // Extract all URLs from the text (including duplicates)
-  let match;
-  while ((match = urlRegex.exec(text)) !== null) {
-    foundUrls.push(match[1]);
-  }
-  
-  
-  // Create ordered citations based on FIRST URL appearance only
-  /** @type {Array<{url: string, title: string, name: string, published_date: string}>} */
+
+  // Regex to match bracketed article IDs — 5+ digit numbers to avoid collision with
+  // markdown list numbering like [1] or [2].
+  const articleIdRegex = /\[(\d{5,})\]/g;
+
   const orderedCitations = [];
-  const urlToCitationMap = new Map();
-  
-  foundUrls.forEach((url) => {
-    if (!urlToCitationMap.has(url)) {
-      const citationNumber = orderedCitations.length + 1;
-      urlToCitationMap.set(url, citationNumber);
-      
-      // Find matching citation from backend
-      const matchingCitation = citations.find(c => c.url === url);
-      
-      
+  const idToIndexMap = new Map(); // articleId (string) -> 1-based display index
+
+  // First pass: collect all unique article IDs in order of first appearance
+  let match;
+  while ((match = articleIdRegex.exec(text)) !== null) {
+    const articleId = match[1]; // string form of the ID
+    if (!idToIndexMap.has(articleId)) {
+      const displayIndex = orderedCitations.length + 1;
+      idToIndexMap.set(articleId, displayIndex);
+
+      // Find the matching citation from the backend by numeric id
+      const matchingCitation = citations.find(
+        c => String(c.id) === articleId
+      );
+
       if (matchingCitation) {
         orderedCitations.push(matchingCitation);
       } else {
-        console.warn(`Citation not found for URL: ${url}`);
+        console.warn(`Citation not found for article ID: ${articleId}`);
         orderedCitations.push({
-          url: url,
-          title: url,
+          id: Number(articleId),
+          title: `Article ${articleId}`,
           name: 'Unknown Source',
-          published_date: new Date().toISOString()
+          published_date: new Date().toISOString(),
+          url: null,
         });
       }
     }
+  }
+
+  // Second pass: replace each [articleId] with its 1-based display index [N]
+  // so that the downstream formatMarkdownWithCitations turns it into a superscript.
+  const parsedText = text.replace(articleIdRegex, (_, articleId) => {
+    const index = idToIndexMap.get(articleId);
+    return index !== undefined ? `[${index}]` : `[${articleId}]`;
   });
-  
-  
-  // Replace ALL occurrences of [URL] with [citation number]
-  // Use a function to ensure consistent replacement
-  urlToCitationMap.forEach((citationNumber, url) => {
-    // Escape special regex characters in URL
-    const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const urlPattern = new RegExp(`\\[${escapedUrl}\\]`, 'g');
-    parsedText = parsedText.replace(urlPattern, `[${citationNumber}]`);
-  });
-  
-  
+
   return { parsedText, orderedCitations };
 };
