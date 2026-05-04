@@ -115,3 +115,56 @@ export const stripCitationBrackets = (text) => {
   if (!text) return text;
   return text.replace(/\[(\d+)\]/g, '$1');
 };
+
+/**
+ * Pre-processes raw markdown from the backend to fix common formatting issues:
+ * - Ensures blank lines between list items and subsequent list items
+ * Note: The backend now sends article IDs (e.g. [7336823]) instead of bare URLs,
+ * so no URL-to-link conversion is needed here.
+ * @param {string} text
+ * @returns {string}
+ */
+const preprocessMarkdown = (text) => {
+  if (!text) return text;
+
+  // Ensure there is a blank line between a markdown link line and the next numbered or bulleted item.
+  let processed = text.replace(
+    /(\]\([^)]+\))\n(\n?)([\d]+\.|[-*])/g,
+    (match, linkEnd, maybeBlank, nextItem) => {
+      return `${linkEnd}\n\n${nextItem}`;
+    }
+  );
+
+  return processed;
+};
+
+/**
+ * Formats citations in text with superscript characters, returning a string for Markdown.
+ * Expects the text to already use sequential citation indices [1], [2], etc.
+ * (as produced by parseUrlsAndCreateCitations from citationParser.js).
+ * @param {string} text 
+ * @returns {string}
+ */
+export const formatMarkdownWithCitations = (text) => {
+  if (!text) return text;
+
+  // 0. Pre-process markdown to fix spacing issues
+  let normalizedText = preprocessMarkdown(text);
+
+  // 1. Ensure citations always come before punctuation (e.g. "text.[1]" => "text[1].")
+  normalizedText = normalizedText.replace(/(\.|\?|!|,)\s*(\[\d+\])/g, '$2$1');
+
+  // 2. Normalize spacing between adjacent citations
+  normalizedText = normalizedText.replace(/]\s*[,;:\/\\]?\s*\[/g, '] [');
+  normalizedText = normalizedText.replace(/]\s*\[/g, '] [');
+  normalizedText = normalizedText.replace(/]\s{2,}\[/g, '] [');
+  normalizedText = normalizedText.replace(/([^\[])\s+(\[\d+\])/g, '$1$2');
+  normalizedText = normalizedText.replace(/(\[\d+\])\s+([^\[\]\s])/g, '$1$2');
+
+  // 3. Convert [N] to inline code spans so react-native-markdown-display
+  //    renders them with the code_inline style (styled blue below).
+  const citationRegex = /\[(\d+)\]/g;
+  return normalizedText.replace(citationRegex, (match, p1) => {
+    return `\`${toSuperscript(p1)}\``;
+  });
+};

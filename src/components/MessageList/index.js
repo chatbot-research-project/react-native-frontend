@@ -10,7 +10,8 @@ import {
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import Citations from '../Citations';
 import NewChatButton from '../NewChatButton';
-import { formatTextWithCitations } from '../../utils/citationFormatter';
+import Markdown from 'react-native-markdown-display';
+import { formatMarkdownWithCitations } from '../../utils/citationFormatter';
 
 const MessageList = ({
   messages = [], 
@@ -67,12 +68,9 @@ const MessageList = ({
                 </View>
               ) : (
                 <View style={styles.botBubble}>
-                  <Text style={styles.botText}>
-                      {formatTextWithCitations(
-                        message.content,
-                        styles.botText
-                      )}
-                    </Text>
+                  <Markdown style={markdownStyles}>
+                    {formatMarkdownWithCitations(message.content)}
+                  </Markdown>
                 </View>
               )}
             </View>
@@ -88,10 +86,9 @@ const MessageList = ({
         {streamingText && (
           <View style={[styles.messageBubble, styles.botBubbleContainer]}>
             <View style={styles.botBubble}>
-              <Text style={styles.botText}>
-                {formatTextWithCitations(streamingText, styles.botText)}
-                <Text style={styles.cursor}>|</Text>
-              </Text>
+              <Markdown style={markdownStyles}>
+                {formatMarkdownWithCitations(streamingText) + ' |'}
+              </Markdown>
             </View>
           </View>
         )}
@@ -176,6 +173,46 @@ const styles = StyleSheet.create({
     color: '#9CA3AF',
     textAlign: 'center',
     fontStyle: 'italic',
+  },
+});
+
+const markdownStyles = StyleSheet.create({
+  body: {
+    color: '#706D6D',
+    fontWeight: '500', 
+    fontSize: 14, 
+    lineHeight: 20,
+  },
+  paragraph: {
+    marginTop: 0,
+    marginBottom: 8,
+  },
+  strong: {
+    fontWeight: '700',
+    color: '#365774',
+  },
+  em: {
+    fontStyle: 'italic',
+  },
+  list_item: {
+    marginVertical: 4,
+  },
+  bullet_list: {
+    marginBottom: 6,
+  },
+  ordered_list: {
+    marginBottom: 6,
+  },
+  link: {
+    color: '#256196',
+    textDecorationLine: 'underline',
+    fontWeight: '500',
+  },
+  code_inline: {
+    color: '#256196',
+    fontWeight: '700',
+    backgroundColor: 'transparent',
+    fontSize: 14,
   },
 });
 
