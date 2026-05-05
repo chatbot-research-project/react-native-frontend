@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, BackHandler } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { getAuth, createUserWithEmailAndPassword } from '@react-native-firebase/auth';
+import { getAuth, createUserWithEmailAndPassword, updateProfile } from '@react-native-firebase/auth';
 import { getDatabase, ref, set } from '@react-native-firebase/database';
 import { TopBar } from '../../components';
 
 const Register = () => {
   const navigation = useNavigation();
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -16,8 +17,12 @@ const Register = () => {
       const uid = userCredential.user.uid;
 
       await set(ref(getDatabase(), `users/${uid}`), {
+        name,
         email,
       });
+
+      // Set Firebase display name
+      await updateProfile(userCredential.user, { displayName: name });
 
       Alert.alert('Success', 'Account created! Please log in.');
       navigation.replace('Login');
@@ -31,6 +36,14 @@ const Register = () => {
       <TopBar onBackPress={() => BackHandler.exitApp()} />
       <View style={styles.inner}>
         <Text style={styles.title}>Daftar Akun</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Nama"
+          value={name}
+          onChangeText={setName}
+          autoCapitalize="words"
+          placeholderTextColor={"#256196"}
+        />
         <TextInput
           style={styles.input}
           placeholder="Email"
@@ -84,7 +97,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     marginBottom: 20,
     fontSize: 16,
-    backgroundColor:'#ffffff',
+    backgroundColor: '#ffffff',
     paddingLeft: 20,
   },
   button: {
