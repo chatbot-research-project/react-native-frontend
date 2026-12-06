@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { 
-  StyleSheet, 
-  Text, 
-  View, 
-  TextInput, 
-  TouchableOpacity, 
-  Alert, 
-  KeyboardAvoidingView, 
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+  KeyboardAvoidingView,
   Platform,
   BackHandler,
 } from 'react-native';
@@ -31,14 +31,14 @@ const Login = () => {
   };
 
   return (
-    <KeyboardAvoidingView 
+    <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       style={styles.container}
     >
       <TopBar onBackPress={() => BackHandler.exitApp()} />
       <View style={styles.inner}>
         <Text style={styles.title}>Selamat Datang</Text>
-        
+
         <TextInput
           style={styles.input}
           placeholder="Email"
@@ -62,9 +62,9 @@ const Login = () => {
           <Text style={styles.buttonText}>Masuk</Text>
         </TouchableOpacity>
 
-        {/* <TouchableOpacity onPress={() => console.log("Lupa Password?")}>
+        <TouchableOpacity onPress={() => navigation.navigate('ChangePassword')}>
           <Text style={styles.linkText}>Lupa Password?</Text>
-        </TouchableOpacity> */}
+        </TouchableOpacity>
 
         <TouchableOpacity onPress={() => navigation.replace('Register')}>
           <Text style={styles.linkText}>Belum memiliki akun? Daftar</Text>
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     marginBottom: 20,
     fontSize: 16,
-    backgroundColor:'#ffffff',
+    backgroundColor: '#ffffff',
     paddingLeft: 20,
   },
   button: {

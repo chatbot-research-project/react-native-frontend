@@ -1,7 +1,10 @@
 import React from 'react';
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import auth from '@react-native-firebase/auth';
 
-const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
+const WelcomeScreen = ({ onPromptSelected, hidePrompts }) => {
+  const userName = auth().currentUser?.displayName;
+
   const prompts = [
     // Space at the end of each prompt to ensure the rightmost letter won't be clipped off as the result
     // of using the italic font style
@@ -15,6 +18,11 @@ const WelcomeScreen = ({onPromptSelected, hidePrompts}) => {
       {/* Bagian Atas: Judul & Prompt */}
       <View style={styles.topSection}>
         <View style={styles.welcomeTextContainer}>
+          {userName ? (
+            <Text style={styles.welcomeTitle}>
+              Halo, <Text style={styles.welcomeBlueText}>{userName}</Text>
+            </Text>
+          ) : null}
           <Text style={styles.welcomeTitle}>
             Apa ada yang <Text style={styles.welcomeBlueText}>bisa</Text> saya{' '}
             <Text style={styles.welcomeBlueText}>bantu</Text>?
@@ -44,7 +52,7 @@ const styles = StyleSheet.create({
     paddingTop: 80,
   },
   topSection: {
-    flex: 1, 
+    flex: 1,
   },
   welcomeTextContainer: {
     marginBottom: 40,
